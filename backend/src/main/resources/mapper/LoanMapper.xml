@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xian.library.mapper.LoanMapper">
+
+    <sql id="loanViewColumns">
+        SELECT l.id,
+               l.reader_id   AS readerId,
+               u.reader_no    AS readerNo,
+               u.name         AS readerName,
+               l.copy_id      AS copyId,
+               c.barcode      AS barcode,
+               b.id           AS bookId,
+               b.title        AS bookTitle,
+               l.borrowed_at  AS borrowedAt,
+               l.due_at       AS dueAt,
+               l.returned_at  AS returnedAt
+        FROM loan l
+                 JOIN library_user u ON u.id = l.reader_id
+                 JOIN book_copy c ON c.id = l.copy_id
+                 JOIN book b ON b.id = c.book_id
+    </sql>
+
+    <select id="selectLoanViews" resultType="com.xian.library.vo.LoanVO">
+        <include refid="loanViewColumns"/>
+        <where>
+            <if test="readerId != null">
+                l.reader_id = #{readerId}
+            </if>
+            <if test="activeOnly">
+                AND l.returned_at IS NULL
+            </if>
+        </where>
+        ORDER BY l.id DESC
+    </select>
+
+    <select id="selectLoanView" resultType="com.xian.library.vo.LoanVO">
+        <include refid="loanViewColumns"/>
+        WHERE l.id = #{id}
+    </select>
+</mapper>

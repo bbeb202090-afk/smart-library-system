@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ebe4d6" stroke-width="1" />
+    </pattern>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0f3d34" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect width="1000" height="700" fill="#fbf8f1" />
+  <rect width="1000" height="700" fill="url(#grid)" opacity="0.6" />
+
+  <rect x="36" y="36" width="928" height="628" rx="28" fill="#fdfbf5" stroke="#d5cbb5" stroke-width="3" filter="url(#soft)" />
+  <rect x="54" y="54" width="892" height="592" rx="20" fill="none" stroke="#e5ddcb" stroke-width="1.5" stroke-dasharray="2 7" />
+
+  <!-- 顶部采光窗 -->
+  <g stroke="#cabfa7" stroke-width="5" stroke-linecap="round">
+    <line x1="120" y1="38" x2="210" y2="38" />
+    <line x1="240" y1="38" x2="330" y2="38" />
+    <line x1="420" y1="38" x2="510" y2="38" />
+    <line x1="540" y1="38" x2="630" y2="38" />
+    <line x1="720" y1="38" x2="810" y2="38" />
+    <line x1="840" y1="38" x2="930" y2="38" />
+  </g>
+
+  <!-- 中庭挑空 -->
+  <g>
+    <rect x="590" y="430" width="238" height="130" rx="2" fill="#f7f1e4" stroke="#ded5c1" stroke-width="1.5" stroke-dasharray="4 5" />
+    <text x="709" y="500" text-anchor="middle" fill="#b6ab94" font-size="11" letter-spacing="6" font-family="'Microsoft YaHei', sans-serif">中庭挑空</text>
+  </g>
+
+  <!-- 休闲区圆桌 -->
+  <g transform="translate(150,590)">
+    <circle r="26" fill="#f1ece1" stroke="#ded5c1" stroke-width="1.4" />
+    <circle r="6" fill="#ded5c1" />
+    <circle cx="0" cy="-43" r="4" fill="#ded5c1" />
+    <circle cx="43" cy="0" r="4" fill="#ded5c1" />
+    <circle cx="0" cy="43" r="4" fill="#ded5c1" />
+    <circle cx="-43" cy="0" r="4" fill="#ded5c1" />
+  </g>
+
+  <!-- 楼梯 -->
+  <g transform="translate(322,586)">
+    <rect width="74" height="64" rx="8" fill="#f1ece1" stroke="#ded5c1" stroke-width="1.5" />
+    <g stroke="#b9b09c" stroke-width="1.2">
+      <path d="M10 54 H64 M10 46 H64 M10 38 H64 M10 30 H64 M10 22 H64" />
+    </g>
+    <text x="37" y="15" text-anchor="middle" fill="#939b94" font-size="8" font-family="'Microsoft YaHei', sans-serif">楼梯</text>
+  </g>
+
+  <!-- 电梯 -->
+  <g transform="translate(412,586)">
+    <rect width="74" height="64" rx="8" fill="#f1ece1" stroke="#ded5c1" stroke-width="1.5" />
+    <rect x="14" y="19" width="46" height="34" rx="4" fill="none" stroke="#b9b09c" stroke-width="1.2" />
+    <path d="M37 19 v34" stroke="#b9b09c" stroke-width="1.2" />
+    <text x="37" y="13" text-anchor="middle" fill="#939b94" font-size="8" font-family="'Microsoft YaHei', sans-serif">电梯</text>
+  </g>
+
+  <!-- 洗手间 -->
+  <g>
+    <rect x="840" y="76" width="96" height="80" rx="10" fill="#f1ece1" stroke="#ded5c1" stroke-width="1.5" />
+    <text x="888" y="112" text-anchor="middle" fill="#8d968f" font-size="12" font-family="'Microsoft YaHei', sans-serif">洗手间</text>
+    <g fill="none" stroke="#b9c1ba" stroke-width="1.4">
+      <rect x="856" y="124" width="24" height="20" rx="4" />
+      <rect x="896" y="124" width="24" height="20" rx="4" />
+    </g>
+  </g>
+
+  <!-- 走廊引导线 -->
+  <path d="M70 600 H930" stroke="#e8e0cf" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round" />
+
+  <!-- 立柱 -->
+  <g fill="#eee7d8" stroke="#ddd3bf" stroke-width="1.2">
+    <rect x="300" y="190" width="16" height="16" rx="3" />
+    <rect x="300" y="590" width="16" height="16" rx="3" />
+    <rect x="600" y="190" width="16" height="16" rx="3" />
+    <rect x="600" y="590" width="16" height="16" rx="3" />
+  </g>
+
+  <!-- 指北针 -->
+  <g transform="translate(924,86)">
+    <circle r="22" fill="#fff" fill-opacity="0.8" stroke="#ddd3bf" stroke-width="1.2" />
+    <path d="M0 -12 L5 6 L0 2 L-5 6 Z" fill="#a9813a" />
+    <text x="0" y="-26" text-anchor="middle" fill="#a9813a" font-size="10" font-weight="700">N</text>
+  </g>
+
+  <text x="70" y="666" fill="#b3a68d" font-family="Georgia, 'Songti SC', serif" font-size="18" letter-spacing="2">FLOOR 02 · 二层平面图</text>
+  <text x="930" y="666" text-anchor="end" fill="#c2b7a1" font-size="10" letter-spacing="1">SMART LIBRARY · 0—100 m</text>
+</svg>

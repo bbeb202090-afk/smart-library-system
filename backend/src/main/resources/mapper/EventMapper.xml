@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xian.library.mapper.EventMapper">
+
+    <sql id="eventViewColumns">
+        SELECT e.id,
+               e.area_id     AS areaId,
+               a.name        AS areaName,
+               f.id          AS floorId,
+               f.name        AS floorName,
+               e.title,
+               e.description,
+               e.starts_at   AS startsAt,
+               e.ends_at     AS endsAt,
+               e.status
+        FROM library_event e
+                 JOIN area a ON a.id = e.area_id
+                 JOIN floor f ON f.id = a.floor_id
+    </sql>
+
+    <select id="selectEventViews" resultType="com.xian.library.vo.EventVO">
+        <include refid="eventViewColumns"/>
+        <where>
+            <if test="from != null">
+                AND DATE(e.starts_at) &gt;= #{from}
+            </if>
+            <if test="to != null">
+                AND DATE(e.starts_at) &lt;= #{to}
+            </if>
+            <if test="areaId != null">
+                AND e.area_id = #{areaId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (e.title LIKE CONCAT('%', #{keyword}, '%')
+                     OR e.description LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY e.starts_at ASC
+    </select>
+
+    <select id="selectEventView" resultType="com.xian.library.vo.EventVO">
+        <include refid="eventViewColumns"/>
+        WHERE e.id = #{id}
+    </select>
+</mapper>

@@ -1,0 +1,86 @@
+name: smart-library-system
+
+# 每个服务由各自的 Dockerfile 构建；MySQL 数据与 Nginx 日志使用命名卷自动持久化，
+# 部署时无需手工创建或挂载宿主机目录。
+# 默认启动 mysql + app + nginx；需要缓存时：docker compose --profile cache up -d --build
+services:
+  mysql:
+    build:
+      context: ./sql
+    container_name: sl-mysql
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-Root@2026}
+      MYSQL_DATABASE: ${DB_NAME:-library}
+      MYSQL_USER: ${DB_USER:-library}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-Library@2026}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+    volumes:
+      # 仅业务数据需要持久化；init.sql 已打入镜像，无需挂载
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      # 用容器内的环境变量读取 root 密码，避免把密码写进 Compose 配置
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  # 可选缓存：仅在 cache profile 下启动，不持久化
+  redis:
+    build:
+      context: ./deploy/redis
+    container_name: sl-redis
+    restart: unless-stopped
+    profiles: ["cache"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: ./backend
+    container_name: sl-app
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      APP_PORT: 8080
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-library}
+      DB_USER: ${DB_USER:-library}
+      DB_PASSWORD: ${DB_PASSWORD:-Library@2026}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CACHE_ENABLED: ${CACHE_ENABLED:-false}
+      JWT_SECRET: ${JWT_SECRET:-smart-library-demo-jwt-secret-key-2026-change-me}
+      JWT_EXPIRE_HOURS: ${JWT_EXPIRE_HOURS:-12}
+      LOAN_DAYS: ${LOAN_DAYS:-30}
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  nginx:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: sl-web
+    restart: unless-stopped
+    ports:
+      # 只发布 80 端口，MySQL、后端与 Redis 均通过 Compose 服务名内部通信
+      - "${WEB_PORT:-80}:80"
+    volumes:
+      # 命名卷由 Compose 自动创建并复用，不需要宿主机日志目录
+      - nginx_logs:/var/log/library-nginx
+    depends_on:
+      - app
+
+volumes:
+  mysql_data: {}
+  nginx_logs: {}

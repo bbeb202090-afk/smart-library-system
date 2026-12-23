@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xian.library.mapper.BookCopyMapper">
+
+    <select id="selectCopiesByBookId" resultType="com.xian.library.vo.CopyVO">
+        SELECT c.id,
+               c.barcode,
+               c.status,
+               c.shelf_id   AS shelfId,
+               s.code       AS shelfCode,
+               a.id         AS areaId,
+               a.name       AS areaName,
+               f.id         AS floorId,
+               f.name       AS floorName,
+               s.x          AS x,
+               s.y          AS y
+        FROM book_copy c
+                 LEFT JOIN shelf s ON s.id = c.shelf_id
+                 LEFT JOIN area a ON a.id = s.area_id
+                 LEFT JOIN floor f ON f.id = a.floor_id
+        WHERE c.book_id = #{bookId}
+        ORDER BY c.id
+    </select>
+
+    <select id="selectCopyView" resultType="com.xian.library.vo.CopyVO">
+        SELECT c.id,
+               c.barcode,
+               c.status,
+               c.shelf_id   AS shelfId,
+               s.code       AS shelfCode,
+               a.id         AS areaId,
+               a.name       AS areaName,
+               f.id         AS floorId,
+               f.name       AS floorName,
+               s.x          AS x,
+               s.y          AS y
+        FROM book_copy c
+                 LEFT JOIN shelf s ON s.id = c.shelf_id
+                 LEFT JOIN area a ON a.id = s.area_id
+                 LEFT JOIN floor f ON f.id = a.floor_id
+        WHERE c.id = #{id}
+    </select>
+
+    <update id="borrowCopy">
+        UPDATE book_copy
+        SET status = 'BORROWED'
+        WHERE id = #{copyId}
+          AND status = 'AVAILABLE'
+    </update>
+</mapper>

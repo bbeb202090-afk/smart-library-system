@@ -1,0 +1,19 @@
+# 前端镜像构建上下文为项目根目录，排除无关内容以减小上下文体积
+.git
+.gitignore
+.idea
+.vscode
+
+.env
+.env.example
+
+*.md
+docs
+backups
+
+backend
+sql
+deploy/redis
+
+frontend/node_modules
+frontend/dist

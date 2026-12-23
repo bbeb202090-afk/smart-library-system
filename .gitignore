@@ -1,0 +1,21 @@
+# ---------- Java / Maven ----------
+backend/target/
+*.class
+*.jar
+
+# ---------- Node / Vite ----------
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# ---------- 环境变量与备份 ----------
+.env
+backups/
+
+# ---------- IDE / OS ----------
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini

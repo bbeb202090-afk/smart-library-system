@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ebe4d6" stroke-width="1" />
+    </pattern>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0f3d34" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect width="1000" height="700" fill="#fbf8f1" />
+  <rect width="1000" height="700" fill="url(#grid)" opacity="0.6" />
+
+  <rect x="36" y="36" width="928" height="628" rx="28" fill="#fdfbf5" stroke="#d5cbb5" stroke-width="3" filter="url(#soft)" />
+  <rect x="54" y="54" width="892" height="592" rx="20" fill="none" stroke="#e5ddcb" stroke-width="1.5" stroke-dasharray="2 7" />
+
+  <!-- 顶部采光窗 -->
+  <g stroke="#cabfa7" stroke-width="5" stroke-linecap="round">
+    <line x1="120" y1="38" x2="210" y2="38" />
+    <line x1="240" y1="38" x2="330" y2="38" />
+    <line x1="420" y1="38" x2="510" y2="38" />
+    <line x1="540" y1="38" x2="630" y2="38" />
+    <line x1="720" y1="38" x2="810" y2="38" />
+    <line x1="840" y1="38" x2="930" y2="38" />
+  </g>
+
+  <!-- 洗手间 -->
+  <g>
+    <rect x="76" y="76" width="118" height="96" rx="10" fill="#f1ece1" stroke="#ded5c1" stroke-width="1.5" />
+    <text x="135" y="120" text-anchor="middle" fill="#8d968f" font-size="13" font-family="'Microsoft YaHei', sans-serif">洗手间</text>
+    <g fill="none" stroke="#b9c1ba" stroke-width="1.4">
+      <rect x="94" y="132" width="26" height="24" rx="4" />
+      <rect x="150" y="132" width="26" height="24" rx="4" />
+    </g>
+  </g>
+
+  <!-- 中央过道纹理 -->
+  <path d="M70 598 H930" stroke="#e8e0cf" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round" />
+
+  <!-- 入口 -->
+  <g>
+    <rect x="442" y="648" width="116" height="22" rx="11" fill="#0f3d34" />
+    <text x="500" y="663" text-anchor="middle" fill="#f0e3c8" font-size="11" letter-spacing="4" font-family="'Microsoft YaHei', sans-serif">入口</text>
+    <path d="M470 636 v10 M500 636 v10 M530 636 v10" stroke="#c0b49a" stroke-width="1.4" />
+  </g>
+
+  <!-- 楼梯 -->
+  <g transform="translate(792,566)">
+    <rect width="72" height="62" rx="8" fill="#f1ece1" stroke="#ded5c1" stroke-width="1.5" />
+    <g stroke="#b9b09c" stroke-width="1.2">
+      <path d="M10 52 H62 M10 44 H62 M10 36 H62 M10 28 H62 M10 20 H62" />
+    </g>
+    <text x="36" y="14" text-anchor="middle" fill="#939b94" font-size="8" font-family="'Microsoft YaHei', sans-serif">楼梯</text>
+  </g>
+
+  <!-- 电梯 -->
+  <g transform="translate(874,566)">
+    <rect width="72" height="62" rx="8" fill="#f1ece1" stroke="#ded5c1" stroke-width="1.5" />
+    <rect x="13" y="18" width="46" height="34" rx="4" fill="none" stroke="#b9b09c" stroke-width="1.2" />
+    <path d="M36 18 v34" stroke="#b9b09c" stroke-width="1.2" />
+    <text x="36" y="12" text-anchor="middle" fill="#939b94" font-size="8" font-family="'Microsoft YaHei', sans-serif">电梯</text>
+  </g>
+
+  <!-- 立柱 -->
+  <g fill="#eee7d8" stroke="#ddd3bf" stroke-width="1.2">
+    <rect x="250" y="190" width="16" height="16" rx="3" />
+    <rect x="640" y="190" width="16" height="16" rx="3" />
+    <rect x="250" y="600" width="16" height="16" rx="3" />
+    <rect x="700" y="600" width="16" height="16" rx="3" />
+  </g>
+
+  <!-- 指北针 -->
+  <g transform="translate(924,86)">
+    <circle r="22" fill="#fff" fill-opacity="0.8" stroke="#ddd3bf" stroke-width="1.2" />
+    <path d="M0 -12 L5 6 L0 2 L-5 6 Z" fill="#a9813a" />
+    <text x="0" y="-26" text-anchor="middle" fill="#a9813a" font-size="10" font-weight="700">N</text>
+  </g>
+
+  <text x="70" y="666" fill="#b3a68d" font-family="Georgia, 'Songti SC', serif" font-size="18" letter-spacing="2">FLOOR 01 · 一层平面图</text>
+  <text x="930" y="666" text-anchor="end" fill="#c2b7a1" font-size="10" letter-spacing="1">SMART LIBRARY · 0—100 m</text>
+</svg>
