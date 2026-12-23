@@ -162,6 +162,7 @@ npm run dev
 - [接口文档](docs/api.md)
 - [数据库字典](docs/data-dictionary.md)
 - [部署与运维（Ubuntu 22.04）](docs/deploy.md)
+- [Railway 云端部署](docs/railway.md)
 - [部署验收清单与分工表](docs/acceptance.md)
 - [楼层图与坐标说明](docs/floor-map.md)
 

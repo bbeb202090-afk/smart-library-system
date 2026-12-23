@@ -1,4 +1,4 @@
-# 前端镜像构建上下文为项目根目录，排除无关内容以减小上下文体积
+# 根目录 Dockerfile（Railway 单服务）与 frontend/Dockerfile（Compose 前端镜像）共用此上下文
 .git
 .gitignore
 .idea
@@ -11,9 +11,7 @@
 docs
 backups
 
-backend
-sql
-deploy/redis
-
-frontend/node_modules
-frontend/dist
+**/node_modules
+**/dist
+**/target
+**/*.log

@@ -1,5 +1,6 @@
 server:
-  port: ${APP_PORT:8080}
+  # Railway 会注入 PORT；本地/Docker Compose 未设置 PORT 时回退到 APP_PORT 或 8080
+  port: ${PORT:${APP_PORT:8080}}
   shutdown: graceful
 
 spring:
